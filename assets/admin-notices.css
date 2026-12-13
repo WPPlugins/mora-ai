@@ -1,0 +1,191 @@
+/* MoraWP notices on other admin pages: the same card as an alert inside the MoraWP screen. */
+.wp-admin .morawp-notice {
+  --morawp-notice-tone: #8a6a26;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  margin: 16px 0;
+  /* The dismiss button sits at the end: the right in English, the left in Arabic. */
+  padding-block: 12px;
+  padding-inline: 16px;
+  border: 1px solid #e9e9ed;
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--morawp-notice-tone) 6%, #ffffff);
+  box-shadow: 0 1px 2px rgba(17, 17, 19, 0.04);
+  color: #111113;
+  font-family: inherit;
+  text-align: start;
+}
+
+.wp-admin .morawp-notice.is-dismissible {
+  padding-inline-end: 48px;
+}
+
+.wp-admin .morawp-notice.notice-error {
+  --morawp-notice-tone: #a24a3c;
+}
+
+.wp-admin .morawp-notice.notice-info {
+  --morawp-notice-tone: #66666e;
+  background: #ffffff;
+}
+
+.wp-admin .morawp-notice.notice-success {
+  --morawp-notice-tone: #3f7a5c;
+  background: #ffffff;
+}
+
+/* The tone's icon, drawn from the same line icons as the MoraWP screen. */
+.wp-admin .morawp-notice__indicator {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background: var(--morawp-notice-tone);
+  -webkit-mask: var(--morawp-notice-icon) center / contain no-repeat;
+  mask: var(--morawp-notice-icon) center / contain no-repeat;
+  --morawp-notice-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3'/%3E%3Cpath d='M12 9v4'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E");
+}
+
+.wp-admin .morawp-notice.notice-error .morawp-notice__indicator {
+  --morawp-notice-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 8v4'/%3E%3Cpath d='M12 16h.01'/%3E%3C/svg%3E");
+}
+
+.wp-admin .morawp-notice.notice-info .morawp-notice__indicator {
+  --morawp-notice-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-4'/%3E%3Cpath d='M12 8h.01'/%3E%3C/svg%3E");
+}
+
+.wp-admin .morawp-notice.notice-success .morawp-notice__indicator {
+  --morawp-notice-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E");
+}
+
+/* An invitation, not a problem: the MoraWP mark in its orange on a soft tile. */
+.wp-admin .morawp-notice.morawp-notice--mark {
+  gap: 14px;
+  padding-block: 14px;
+}
+
+.wp-admin .morawp-notice__tile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: color-mix(in srgb, #e96512 10%, #ffffff);
+}
+
+.wp-admin .morawp-notice.morawp-notice--mark .morawp-notice__indicator {
+  width: 20px;
+  height: 16px;
+  background: #e96512;
+}
+
+/* The text takes the room; its one action waits at the end, beside the close button. */
+.wp-admin .morawp-notice__body {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  min-width: 0;
+}
+
+.wp-admin .morawp-notice__text {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+
+.wp-admin .morawp-notice .morawp-notice__title {
+  margin: 0;
+  padding: 0;
+  color: #111113;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.wp-admin .morawp-notice .morawp-notice__title + .morawp-notice__message {
+  color: #66666e;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.wp-admin .morawp-notice .morawp-notice__message {
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+/* Everything clickable in MoraWP is a pill. */
+.wp-admin .morawp-notice__action {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 0 14px;
+  border: 1px solid #111113;
+  border-radius: 999px;
+  background: #111113;
+  color: #ffffff;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.wp-admin .morawp-notice__action:hover,
+.wp-admin .morawp-notice__action:focus-visible {
+  border-color: #2b2b30;
+  background: #2b2b30;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.wp-admin .morawp-notice__action:focus-visible {
+  outline: 2px solid #111113;
+  outline-offset: 2px;
+}
+
+.wp-admin .morawp-notice .notice-dismiss {
+  top: 50%;
+  inset-inline-end: 10px;
+  inset-inline-start: auto;
+  padding: 6px;
+  border-radius: 999px;
+  transform: translateY(-50%);
+}
+
+.wp-admin .morawp-notice .notice-dismiss::before {
+  color: #66666e;
+}
+
+.wp-admin .morawp-notice .notice-dismiss:hover::before,
+.wp-admin .morawp-notice .notice-dismiss:focus::before {
+  color: #111113;
+}
+
+@media (max-width: 600px) {
+  .wp-admin .morawp-notice {
+    align-items: flex-start;
+  }
+
+  .wp-admin .morawp-notice__indicator {
+    margin-top: 2px;
+  }
+
+  .wp-admin .morawp-notice__body {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+}

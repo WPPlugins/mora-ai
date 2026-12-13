@@ -1,0 +1,4 @@
+/* The mark is wider than tall: a little under WordPress's 20px keeps its weight level with the other icons. */
+#adminmenu #toplevel_page_morawp .wp-menu-image.svg {
+  background-size: 18px auto;
+}

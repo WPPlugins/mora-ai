@@ -1,0 +1,328 @@
+/*
+ * Utilities stay unlayered: wp-admin loads third-party Tailwind v3 builds
+ * (Astra Pro's Theme Builder, for one) whose unlayered
+ * `*, ::before, ::after { --tw-translate-x: 0; ... }` reset would otherwise
+ * beat every layered utility and zero our translate, scale, and shadow values.
+ */
+@layer theme, base, components;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+/* Only the sources below: automatic detection would also scan the plugin's
+   PHP, so every new ability string would change the shipped CSS. */
+@import "tailwindcss/utilities.css" source(none);
+@import "../node_modules/@morawp/ui/src/styles.css";
+/* The package tokens and Tailwind theme, scoped to the plugin. */
+@import "./generated/ui-tokens.css";
+
+@source "./**/*.tsx";
+@source not "./admin-access.tsx";
+@source "../node_modules/@morawp/ui/src";
+
+/* wp-admin's own typeface, so the screen reads like the rest of WordPress
+   and the plugin ships and requests no font. Overrides the package's Inter. */
+body.toplevel_page_morawp,
+body.morawp-access-page,
+.morawp-app {
+  --morawp-font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+  --morawp-font-display: var(--morawp-font-body);
+}
+
+/* The Dashboard canvas: white cards on the light grey page. */
+body.toplevel_page_morawp #wpcontent,
+body.toplevel_page_morawp #wpbody,
+body.toplevel_page_morawp #wpbody-content {
+  background: var(--background);
+  /* WordPress keeps 65px under every screen; this page ends where its content ends. */
+  padding-bottom: 0;
+}
+
+/* Flush with the admin menu on its side: the left in English, the right in Arabic. */
+body.toplevel_page_morawp #wpcontent {
+  padding-inline-start: 0;
+}
+
+/* wp-admin's right-to-left stylesheet sets every heading in Arial at weight
+   600. Headings keep the screen's typeface and their own weight class. */
+.morawp-app :is(h1, h2, h3, h4, h5, h6) {
+  font-family: inherit;
+  font-weight: var(--tw-font-weight, inherit);
+}
+
+body.toplevel_page_morawp #wpfooter {
+  display: none;
+}
+
+/* Portaled overlays must sit above the admin bar (99999) and admin menu. */
+body.toplevel_page_morawp > :not(#wpwrap) .z-50 {
+  z-index: 100000;
+}
+
+body.toplevel_page_morawp .morawp-page-shell {
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* WordPress keeps 65px under every screen; this page ends where its content ends. */
+body.toplevel_page_morawp #wpbody-content {
+  padding-bottom: 0;
+}
+
+/* The page fills the screen under the admin bar, like other plugin screens, so nothing scrolls. */
+.morawp-page {
+  min-height: calc(100vh - var(--wp-admin--admin-bar--height, 32px));
+  min-height: calc(100dvh - var(--wp-admin--admin-bar--height, 32px));
+}
+
+.morawp-page-shell > noscript {
+  display: block;
+  padding: 20px;
+  border: 1px solid #dcdcde;
+  margin-top: 20px;
+  background: #fff;
+}
+
+/* No CSS direction here: the root and dialogs carry dir from the copy's language. */
+.morawp-app {
+  width: 100%;
+  font-family: var(--morawp-font-body);
+  font-size: 14px;
+  font-weight: var(--weight-body);
+  letter-spacing: var(--tracking-normal);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+.morawp-app *,
+.morawp-app *::before,
+.morawp-app *::after {
+	box-sizing: border-box;
+}
+
+.morawp-app a {
+	color: var(--ink-2);
+}
+
+.morawp-app a:hover {
+	color: var(--foreground);
+}
+
+.morawp-app a.bg-primary {
+	color: var(--primary-foreground);
+}
+
+/* wp-admin styles every focused link (a:focus: blue box-shadow, outline and a
+   2px radius), which beats single-class utilities. A mouse press drops
+   WordPress's ring; keyboard focus keeps our own focus-visible ring, which
+   outranks WordPress's. Links drawn as buttons or menu items keep their shape. */
+.morawp-app :is(a, button, summary):focus:not(:focus-visible) {
+	outline: none;
+	box-shadow: none;
+}
+
+.morawp-app :is(a, button, summary):focus-visible {
+	outline: none;
+}
+
+.morawp-app a.rounded-full:focus {
+	border-radius: calc(infinity * 1px);
+}
+
+.morawp-app a[data-slot="dropdown-menu-item"]:focus {
+	border-radius: var(--radius-item);
+}
+
+.morawp-app .border-input:is(:hover, :active, :focus, :focus-visible),
+.morawp-app .border-input[data-pressed] {
+	border-color: var(--input-border) !important;
+}
+
+.morawp-app h1,
+.morawp-app h2,
+.morawp-app p,
+.morawp-app dl,
+.morawp-app dd,
+.morawp-app ol,
+.morawp-app ul {
+  margin-block: 0;
+}
+
+.morawp-app ol,
+.morawp-app ul {
+  padding-inline-start: 0;
+  list-style: none;
+}
+
+.morawp-app summary::-webkit-details-marker {
+  display: none;
+}
+
+.morawp-app .overflow-wrap-anywhere {
+  overflow-wrap: anywhere;
+}
+
+.morawp-floating-surface {
+	/* As wide as its longest row, never wider than 18rem. */
+	width: max-content;
+	min-width: 12rem;
+	max-width: min(18rem, calc(100vw - 1.5rem));
+}
+
+.morawp-diagnostics-surface {
+  --morawp-adminbar-height: 32px;
+  width: min(48rem, calc(100vw - 2rem));
+  max-width: 48rem;
+  /* The dialog centres itself (inset 0, margin auto); start the box below the admin bar. */
+  top: var(--morawp-adminbar-height);
+  max-height: min(42rem, calc(100dvh - var(--morawp-adminbar-height) - 2rem));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Unlayered WordPress heading rules must not override the UI package's layers.
+   :where keeps this reset below the unlayered utilities, so a title's size class still wins. */
+:where(.morawp-diagnostics-surface) :is(h2, h3) {
+  margin: revert-layer;
+  font-size: revert-layer;
+  font-weight: revert-layer;
+  line-height: revert-layer;
+  color: revert-layer;
+}
+
+.morawp-diagnostics-body {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+
+.morawp-diagnostics-surface > [data-slot="dialog-footer"] {
+  position: static;
+}
+
+.morawp-diagnostics-surface [data-slot="dialog-title"]:focus {
+  outline: none;
+}
+
+.morawp-policy-surface {
+  width: min(32rem, calc(100vw - 2rem));
+  max-width: 32rem;
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+}
+
+.morawp-dialog-surface {
+	width: min(24rem, calc(100vw - 2rem));
+	max-width: 24rem;
+	gap: 0;
+	padding: 1rem;
+}
+
+/* The first-visit tour: wider than a question, its picture runs to the edges. */
+.morawp-tour-surface {
+	width: min(35rem, calc(100vw - 2rem));
+	max-width: 35rem;
+	gap: 0;
+	padding: 0;
+	overflow: hidden;
+}
+
+@media (max-width: 782px) {
+  .morawp-diagnostics-surface {
+    --morawp-adminbar-height: 46px;
+  }
+
+  body.toplevel_page_morawp .morawp-page-shell {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .morawp-app *,
+  .morawp-app *::before,
+  .morawp-app *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* A setup step's mark, and the card when the setup ends: a soft swap in place. */
+@keyframes morawp-step-swap {
+	from {
+		opacity: 0;
+		filter: blur(2px);
+		transform: scale(var(--scale-large));
+	}
+}
+
+.morawp-step-swap {
+	animation: morawp-step-swap var(--duration-fast) var(--ease-smooth-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.morawp-step-swap {
+		animation: none;
+	}
+}
+
+/* The success mark settles in, then its check draws itself. */
+@keyframes morawp-success-in {
+	from {
+		opacity: 0;
+		scale: 0.6;
+	}
+}
+
+@keyframes morawp-success-draw {
+	from {
+		stroke-dashoffset: 24;
+	}
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+
+.morawp-success-mark {
+	animation: morawp-success-in var(--duration-very-slow) var(--ease-bounce) both;
+}
+
+.morawp-success-mark path {
+	stroke-dasharray: 24;
+	animation: morawp-success-draw var(--duration-slow) var(--ease-smooth-out)
+		var(--duration-medium) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.morawp-success-mark,
+	.morawp-success-mark path {
+		animation: none;
+	}
+}
+
+/* The connected chat plays once: the ask, the website, each step with its
+   check drawing in, then the answer. */
+@keyframes morawp-chat-in {
+	from {
+		opacity: 0;
+		translate: 0 6px;
+	}
+}
+
+.morawp-chat-play [data-chat-step] {
+	animation: morawp-chat-in var(--duration-slow) var(--ease-smooth-out) both;
+	animation-delay: calc(var(--chat-step) * 450ms + 250ms);
+}
+
+.morawp-chat-play .morawp-chat-check path {
+	stroke-dasharray: 24;
+	animation: morawp-success-draw var(--duration-slow) var(--ease-smooth-out)
+		both;
+	animation-delay: calc(var(--chat-step) * 450ms + 400ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.morawp-chat-play [data-chat-step],
+	.morawp-chat-play .morawp-chat-check path {
+		animation: none;
+	}
+}
